@@ -24,6 +24,30 @@
           "value": "该猜想用平移后的欧拉分布刻画两个下降数之差的完整分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds imply n ≥ 2 and 1 ≤ n−k < n. At (n,k) = (2,1), the signed difference is zero and A_1 is one because the singleton has no adjacent positions.",
+        "correspondence": {
+          "conclusion": "For every such pair, the signed descent-difference sum equals the product of the constant n, the Laurent monomial of degree 1−k and the Eulerian polynomial indexed by n−1.",
+          "correspondence": "Order-preserving renumbering gives a bijection on permutations and on the valid starting positions of each width. Signed exponents and their finite sums then correspond term by term.",
+          "definitions": "Positions and letters are shifted by one into Fin n. The finite filter counts later letters strictly smaller than earlier letters at distance k. The two counts are subtracted in the integers, and ordinary descents give the Eulerian factor.",
+          "hypotheses": "The hypotheses are 1 ≤ k < n and gcd(k,n) = 1. These integer bounds identify the same pairs as the natural quantifiers and three implications in Lean.",
+          "reviewer": "site-review-uv9rYc2kdD9G0d7rcR7oxLESkpTjU8EuV8J036RmknA",
+          "scope": "The fixed proposition covers the universal coprime equality posed as Conjecture 9. Question 10 asks more broadly about closed formulas, and Question 15 concerns pattern-avoiding permutations.",
+          "source_statement": "Robert Davis, Width-k Generalizations of Classical Permutation Statistics, JIS 20 (2017), article 17.6.3, §2 printed page 6, Conjecture 9 and the defining Laurent sum. Section 1 printed pages 1–2 fixes permutations, descents and Eulerian polynomials."
+        },
+        "dependencies": "The frozen statement uses Mathlib for finite sets, finite permutations and Laurent polynomials. The page 2 identification of A_m with the ordinary descent sum supplies the paper’s notation.",
+        "domains": "The parameters are positive by the width bounds. Permutations act on Fin n, statistics take natural values, and monomials have integer exponents and integer coefficients.",
+        "evidence": {
+          "audit_sha256": "d4af3f54a41d4e57a90e31d589507b0dbf7edba057df916e38114575beb3417d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "848ea5c493c2f26c728d8a314fb2bc75a4d253f5fc889cec3802f5ccbe0e4c0a"
+        },
+        "nonvacuity": "The pair (2,1) is admissible and gives the constant equality 2 = 2. The pair (3,2) is admissible and exercises a negative Laurent shift.",
+        "preparer": "site-publication-6afd447db521e4936b87555f0310233d48c6f254",
+        "reviewer": "site-review-uv9rYc2kdD9G0d7rcR7oxLESkpTjU8EuV8J036RmknA",
+        "source_sha256": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5",
+        "target_digest": "a5aa331b2b4633e71e54c12cf8d416c17eb0095926f83bb94fb470e92edf1d2f"
+      },
       "source": {
         "authors": [
           "Robert Davis"
@@ -34,7 +58,7 @@
         "revision": "6afd447db521e4936b87555f0310233d48c6f254",
         "sha256": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a5aa331b2b4633e71e54c12cf8d416c17eb0095926f83bb94fb470e92edf1d2f"
     }
   }
