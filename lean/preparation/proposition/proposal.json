@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n$ be the permutations of $\\{1,\\ldots,n\\}$, written as $\\sigma=a_1\\cdots a_n$.",
+      "id": "permutations",
+      "lean_fragment": "(σ : Equiv.Perm (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le j<n$, define the number of width-$j$ descents by\n$$\n\\operatorname{des}_j(\\sigma)=\\bigl|\\{i:1\\le i\\le n-j,\\ a_i>a_{i+j}\\}\\bigr|.\n$$",
+      "id": "width-descents",
+      "lean_fragment": "(Finset.univ.filter fun i : Fin n =>\n    ∃ h : i.val + k < n, σ ⟨i.val + k, h⟩ < σ i).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G_{n,k}(q)=\\sum_{\\sigma\\in S_n}q^{\\operatorname{des}_k(\\sigma)-\\operatorname{des}_{n-k}(\\sigma)}.",
+      "id": "signed-enumerator",
+      "lean_fragment": "∑ σ : Equiv.Perm (Fin n),\n    LaurentPolynomial.T\n      ((DavisWidthDescentDifferenceTarget.widthDescents k σ : ℤ) -\n        DavisWidthDescentDifferenceTarget.widthDescents (n - k) σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge1$, let $A_m(q)=\\sum_{\\tau\\in S_m}q^{\\operatorname{des}_1(\\tau)}$ be the ordinary Eulerian polynomial, where the descent count of a one-element permutation is zero.",
+      "id": "eulerian-polynomial",
+      "lean_fragment": "noncomputable def DavisWidthDescentDifferenceTarget.eulerian (m : ℕ) : LaurentPolynomial ℤ :=\n  ∑ τ : Equiv.Perm (Fin m),\n    LaurentPolynomial.T (DavisWidthDescentDifferenceTarget.widthDescents 1 τ : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for all integers $1\\le k<n$ with $\\gcd(k,n)=1$,\n$$\nG_{n,k}(q)=nq^{1-k}A_{n-1}(q)\n$$\nas an identity in $\\mathbb{Z}[q,q^{-1}]$?",
+      "id": "coprime-identity",
+      "lean_fragment": "∀ n k : ℕ, 1 ≤ k → k < n → Nat.Coprime k n →\n    DavisWidthDescentDifferenceTarget.G n k =\n      (n : LaurentPolynomial ℤ) * LaurentPolynomial.T (1 - (k : ℤ)) *\n        DavisWidthDescentDifferenceTarget.eulerian (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6afd447db521e4936b87555f0310233d48c6f254",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the coprime identity as an equality of Laurent polynomials over the integers, with finite sums over permutations and integer exponents.",
+      "credit": "Robert Davis posed Conjecture 9 in the 2017 Journal of Integer Sequences article. Section 1 credits MacMahon for the ordinary descent interpretation of Eulerian polynomials. The later formal proof is the fixed TrureTuring theorem D5.S1.Words.DavisWidthDescentDifferenceCoprime.result.",
+      "motivation": "Davis compares the numbers of descents at two complementary widths. The conjectured identity describes their entire difference distribution through a shifted Eulerian polynomial.",
+      "statement": "Let $S_n$ be the permutations of $\\{1,\\ldots,n\\}$, written as $\\sigma=a_1\\cdots a_n$. For $1\\le j<n$, define the number of width-$j$ descents by\n$$\n\\operatorname{des}_j(\\sigma)=\\bigl|\\{i:1\\le i\\le n-j,\\ a_i>a_{i+j}\\}\\bigr|.\n$$\nPut\n$$\nG_{n,k}(q)=\\sum_{\\sigma\\in S_n}q^{\\operatorname{des}_k(\\sigma)-\\operatorname{des}_{n-k}(\\sigma)}.\n$$\nFor $m\\ge1$, let $A_m(q)=\\sum_{\\tau\\in S_m}q^{\\operatorname{des}_1(\\tau)}$ be the ordinary Eulerian polynomial, where the descent count of a one-element permutation is zero. Is it true that for all integers $1\\le k<n$ with $\\gcd(k,n)=1$,\n$$\nG_{n,k}(q)=nq^{1-k}A_{n-1}(q)\n$$\nas an identity in $\\mathbb{Z}[q,q^{-1}]$?",
+      "title": "Davis’s Conjecture 9 on the coprime width-k descent difference formula"
+    },
+    "zh": {
+      "contribution": "目标在整数系数的 Laurent 多项式环中陈述互素情形的恒等式。排列上的和是有限和，指数可取负整数。",
+      "credit": "Robert Davis 在 2017 年《Journal of Integer Sequences》论文中提出猜想 9，并在第 1 节将欧拉多项式与普通下降数生成函数的对应归功于 MacMahon。后续形式化证明见固定版本的 TrureTuring 定理 D5.S1.Words.DavisWidthDescentDifferenceCoprime.result。",
+      "motivation": "Davis 比较两个互补宽度上的下降数。该恒等式用平移后的欧拉多项式刻画两种下降数之差的完整分布。",
+      "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，将排列写作 $\\sigma=a_1\\cdots a_n$。对 $1\\le j<n$，定义宽度为 $j$ 的下降数\n$$\n\\operatorname{des}_j(\\sigma)=\\bigl|\\{i:1\\le i\\le n-j,\\ a_i>a_{i+j}\\}\\bigr|.\n$$\n令\n$$\nG_{n,k}(q)=\\sum_{\\sigma\\in S_n}q^{\\operatorname{des}_k(\\sigma)-\\operatorname{des}_{n-k}(\\sigma)}.\n$$\n对 $m\\ge1$，记普通欧拉多项式为 $A_m(q)=\\sum_{\\tau\\in S_m}q^{\\operatorname{des}_1(\\tau)}$，其中单元素排列的下降数为零。对所有满足 $1\\le k<n$ 且 $\\gcd(k,n)=1$ 的整数 $n,k$，在 $\\mathbb{Z}[q,q^{-1}]$ 中是否有恒等式\n$$\nG_{n,k}(q)=nq^{1-k}A_{n-1}(q)\n$$\n成立？",
+      "title": "Davis 关于互素情形下宽度下降差公式的猜想 9"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101856-BCFF-davis-width-k-descent-difference-coprime-formula",
+  "review_scope": {
+    "boundary_cases": "The bounds imply n ≥ 2 and 1 ≤ n−k < n. At (n,k) = (2,1), the signed difference is zero and A_1 is one because the singleton has no adjacent positions.",
+    "correspondence": {
+      "conclusion": "For every such pair, the signed descent-difference sum equals the product of the constant n, the Laurent monomial of degree 1−k and the Eulerian polynomial indexed by n−1.",
+      "correspondence": "Order-preserving renumbering gives a bijection on permutations and on the valid starting positions of each width. Signed exponents and their finite sums then correspond term by term.",
+      "definitions": "Positions and letters are shifted by one into Fin n. The finite filter counts later letters strictly smaller than earlier letters at distance k. The two counts are subtracted in the integers, and ordinary descents give the Eulerian factor.",
+      "hypotheses": "The hypotheses are 1 ≤ k < n and gcd(k,n) = 1. These integer bounds identify the same pairs as the natural quantifiers and three implications in Lean.",
+      "reviewer": "site-review-uv9rYc2kdD9G0d7rcR7oxLESkpTjU8EuV8J036RmknA",
+      "scope": "The fixed proposition covers the universal coprime equality posed as Conjecture 9. Question 10 asks more broadly about closed formulas, and Question 15 concerns pattern-avoiding permutations.",
+      "source_statement": "Robert Davis, Width-k Generalizations of Classical Permutation Statistics, JIS 20 (2017), article 17.6.3, §2 printed page 6, Conjecture 9 and the defining Laurent sum. Section 1 printed pages 1–2 fixes permutations, descents and Eulerian polynomials."
+    },
+    "dependencies": "The frozen statement uses Mathlib for finite sets, finite permutations and Laurent polynomials. The page 2 identification of A_m with the ordinary descent sum supplies the paper’s notation.",
+    "domains": "The parameters are positive by the width bounds. Permutations act on Fin n, statistics take natural values, and monomials have integer exponents and integer coefficients.",
+    "nonvacuity": "The pair (2,1) is admissible and gives the constant equality 2 = 2. The pair (3,2) is admissible and exercises a negative Laurent shift.",
+    "preparer": "site-publication-6afd447db521e4936b87555f0310233d48c6f254",
+    "reviewer": "site-review-uv9rYc2kdD9G0d7rcR7oxLESkpTjU8EuV8J036RmknA",
+    "source_sha256": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5",
+    "target_digest": "a5aa331b2b4633e71e54c12cf8d416c17eb0095926f83bb94fb470e92edf1d2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Davis"
+    ],
+    "locator": "§2, Conjecture 9 and the definition immediately preceding it, printed p. 6 (PDF p. 6).",
+    "path": "README.md",
+    "prior_credit": "Robert Davis posed Conjecture 9 and reported computational checks through n = 9. The cited TrureTuring declaration proves the identity for every coprime pair in the stated range.",
+    "revision": "6afd447db521e4936b87555f0310233d48c6f254",
+    "sha256": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5"
+  },
+  "source_digest": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5",
+  "sources": {
+    "README.md": {
+      "sha256": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Count drops between positions at distance k. -/\nnoncomputable def DavisWidthDescentDifferenceTarget.widthDescents\n    {n : ℕ} (k : ℕ) (σ : Equiv.Perm (Fin n)) : ℕ :=\n  (Finset.univ.filter fun i : Fin n =>\n    ∃ h : i.val + k < n, σ ⟨i.val + k, h⟩ < σ i).card\n\n/-- The Eulerian polynomial as the ordinary descent enumerator. -/\nnoncomputable def DavisWidthDescentDifferenceTarget.eulerian (m : ℕ) : LaurentPolynomial ℤ :=\n  ∑ τ : Equiv.Perm (Fin m),\n    LaurentPolynomial.T (DavisWidthDescentDifferenceTarget.widthDescents 1 τ : ℤ)\n\n/-- The Laurent enumerator of the difference between the two descent counts. -/\nnoncomputable def DavisWidthDescentDifferenceTarget.G (n k : ℕ) : LaurentPolynomial ℤ :=\n  ∑ σ : Equiv.Perm (Fin n),\n    LaurentPolynomial.T\n      ((DavisWidthDescentDifferenceTarget.widthDescents k σ : ℤ) -\n        DavisWidthDescentDifferenceTarget.widthDescents (n - k) σ)\n\n/-- Davis's Conjecture 9 for every coprime pair with 1 ≤ k < n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ k → k < n → Nat.Coprime k n →\n    DavisWidthDescentDifferenceTarget.G n k =\n      (n : LaurentPolynomial ℤ) * LaurentPolynomial.T (1 - (k : ℤ)) *\n        DavisWidthDescentDifferenceTarget.eulerian (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "a5aa331b2b4633e71e54c12cf8d416c17eb0095926f83bb94fb470e92edf1d2f"
+  },
+  "target_id": "proposition"
+}
