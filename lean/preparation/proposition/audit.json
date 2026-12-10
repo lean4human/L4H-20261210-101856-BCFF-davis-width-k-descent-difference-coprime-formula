@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 1 has exactly one permutation, which is the m = 1 case needed for A_1 when n = 2.",
+      "clause": "permutations",
+      "conclusion": "This clause identifies the set of summation and the meaning of the letters a_i used in every descent comparison.",
+      "definitions": "Subtracting one from both positions and values identifies permutations of {1,…,n} with Equiv.Perm (Fin n) and preserves their order comparisons.",
+      "dependencies": "The domain is Mathlib’s finite permutation type. Its one-based interpretation follows from the order-preserving position and value shift.",
+      "hypotheses": "The bounds on k in the conjecture imply n ≥ 2. The definition of the type of permutations itself is independent of k and coprimality.",
+      "nonvacuity": "The identity permutation belongs to Equiv.Perm (Fin n) for each n and the full finite permutation type is enumerated.",
+      "quantifiers": "For each admissible n the statistic is defined for an arbitrary permutation of n letters, and the sum ranges over every such permutation.",
+      "scope_and_credit": "Davis fixes the permutation notation in §1 on printed page 1. The Lean representation expresses the same domain by finite equivalences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = n−1, only the first position can contribute. For the width-one calculation on a singleton, the set of starting positions is empty.",
+      "clause": "width-descents",
+      "conclusion": "The cardinality of the filtered Fin n set is exactly the number of width-j descents. The witness h only supplies the bound for the partner index.",
+      "definitions": "A zero-based index i has an allowed partner precisely when i.val + j < n. The comparison σ at the later position < σ at i is the paper’s earlier-letter > later-letter test.",
+      "dependencies": "The definition needs just finite-set filtering and cardinality. Renumbering the indices and values by one preserves the inequality and counting range.",
+      "hypotheses": "The manuscript restricts widths to 1 ≤ j < n. The theorem’s bounds give that range for both k and n−k. The same filter gives the stated singleton convention for width one.",
+      "nonvacuity": "A decreasing permutation contributes all n−j positions at each allowed width, while the increasing permutation contributes zero.",
+      "quantifiers": "For every permutation and admissible width j, count the starting positions i satisfying the bound and comparison.",
+      "scope_and_credit": "Davis defines Des_k and des_k in §1 on printed page 2. The manuscript uses j to denote the width of a generic comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 and k = 1 the counts agree term by term, producing the constant 2 from the two permutations.",
+      "clause": "signed-enumerator",
+      "conclusion": "Each exponent is the width-k count minus the width-(n−k) count, so the coefficient of q^z counts precisely the permutations whose difference equals z.",
+      "definitions": "LaurentPolynomial.T z is the monomial q^z. Lean casts the first descent count to ℤ and uses the second in that same integer subtraction.",
+      "dependencies": "The statistic from the preceding clause supplies both counts. Mathlib’s Laurent monomials support their signed difference over the integer coefficient ring.",
+      "hypotheses": "With 1 ≤ k < n, both k and n−k are positive and strictly below n, so both instances use the paper’s valid widths.",
+      "nonvacuity": "At n = 3 and k = 2, the decreasing permutation has counts 1 and 2, giving a monomial of degree −1.",
+      "quantifiers": "For each allowed pair n,k the finite sum takes one Laurent monomial for each permutation σ.",
+      "scope_and_credit": "The sum is Davis’s definition immediately before Conjecture 9 on page 6. The Laurent ring records the signed exponents of this sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 1 the single permutation has zero descents, so its monomial is q^0 and A_1(q) = 1.",
+      "clause": "eulerian-polynomial",
+      "conclusion": "The factor with index n−1 is Davis’s A_{n−1}, by the descent-enumerator identification credited to MacMahon in §1.",
+      "definitions": "Width one counts adjacent descents, and their monomial sum is the usual Eulerian polynomial, embedded as nonnegative degrees in the Laurent ring.",
+      "dependencies": "The ordinary descent interpretation uses Davis’s width-one observation and the Eulerian identification on page 2. The frozen definition uses the finite sum directly.",
+      "hypotheses": "The pair range gives n ≥ 2, hence m = n−1 ≥ 1. The manuscript states how to evaluate width-one descents at the singleton.",
+      "nonvacuity": "The sum contains at least the identity permutation for every positive m, contributing one to the constant coefficient.",
+      "quantifiers": "For every positive m the formula sums over all τ in S_m. The theorem only calls that definition with m = n−1.",
+      "scope_and_credit": "Page 2 attributes the equality with the Eulerian polynomial to MacMahon. The target uses that equality for notation and fixes the conjecture due to Davis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admissible pair (2,1) has exponent zero and A_1 = 1. The same integer exponent expression also covers k > 1.",
+      "clause": "coprime-identity",
+      "conclusion": "The consequent is the positive identity asserted by Conjecture 9. The sides, multiplier n, exponent 1−k and subscript n−1 coincide with the displayed conjecture.",
+      "definitions": "The right side multiplies the constant Laurent polynomial n by the shift of signed degree 1−k and by the Eulerian polynomial at n−1.",
+      "dependencies": "The equation refers to the two prior finite generating sums and the integer Laurent ring. Its hypotheses contain only the range and coprimality tests.",
+      "hypotheses": "For integer n and k the bounds force both to be positive, giving exactly the natural pairs in Lean. Nat.Coprime k n expresses gcd(k,n) = 1.",
+      "nonvacuity": "Both (2,1) and (3,2) satisfy the hypotheses. The latter checks that the formulation has cases with a genuinely negative shift.",
+      "quantifiers": "The equality is universal in n and k subject to the three hypotheses. Equality is in the formal Laurent ring, with q represented by Laurent monomials.",
+      "scope_and_credit": "Davis’s page 6 conjecture follows the report of computational checks through n = 9. The full positive proof is registered separately to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "848ea5c493c2f26c728d8a314fb2bc75a4d253f5fc889cec3802f5ccbe0e4c0a",
+  "repository": "lean4human/L4H-20261210-101856-BCFF-davis-width-k-descent-difference-coprime-formula",
+  "reviewer_operation": "site-review-uv9rYc2kdD9G0d7rcR7oxLESkpTjU8EuV8J036RmknA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses jointly account for the permutation domain, the bounded strict descent test, the full signed Laurent sum, the Eulerian factor including the singleton case, and the universally quantified coprime identity. They trace to §1 on printed pages 1–2 and §2 on printed page 6. The computational range through n = 9 describes the journal evidence. The conjecture itself has the full coprime scope expressed by the target.",
+  "source_digest": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5",
+  "target_id": "proposition"
+}
