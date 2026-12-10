@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101856-BCFF-davis-width-k-descent-difference-coprime-formula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the permutations of $\\{1,\\ldots,n\\}$, written as $\\sigma=a_1\\cdots a_n$. For $1\\le j<n$, define the number of width-$j$ descents by\n$$\n\\operatorname{des}_j(\\sigma)=\\bigl|\\{i:1\\le i\\le n-j,\\ a_i>a_{i+j}\\}\\bigr|.\n$$\nPut\n$$\nG_{n,k}(q)=\\sum_{\\sigma\\in S_n}q^{\\operatorname{des}_k(\\sigma)-\\operatorname{des}_{n-k}(\\sigma)}.\n$$\nFor $m\\ge1$, let $A_m(q)=\\sum_{\\tau\\in S_m}q^{\\operatorname{des}_1(\\tau)}$ be the ordinary Eulerian polynomial, where the descent count of a one-element permutation is zero. Is it true that for all integers $1\\le k<n$ with $\\gcd(k,n)=1$,\n$$\nG_{n,k}(q)=nq^{1-k}A_{n-1}(q)\n$$\nas an identity in $\\mathbb{Z}[q,q^{-1}]$?",
+          "title": "Davis’s Conjecture 9 on the coprime width-k descent difference formula",
+          "value": "The conjecture identifies the full distribution of the difference between the two descent counts with a shifted Eulerian distribution."
+        },
+        "zh": {
+          "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，将排列写作 $\\sigma=a_1\\cdots a_n$。对 $1\\le j<n$，定义宽度为 $j$ 的下降数\n$$\n\\operatorname{des}_j(\\sigma)=\\bigl|\\{i:1\\le i\\le n-j,\\ a_i>a_{i+j}\\}\\bigr|.\n$$\n令\n$$\nG_{n,k}(q)=\\sum_{\\sigma\\in S_n}q^{\\operatorname{des}_k(\\sigma)-\\operatorname{des}_{n-k}(\\sigma)}.\n$$\n对 $m\\ge1$，记普通欧拉多项式为 $A_m(q)=\\sum_{\\tau\\in S_m}q^{\\operatorname{des}_1(\\tau)}$，其中单元素排列的下降数为零。对所有满足 $1\\le k<n$ 且 $\\gcd(k,n)=1$ 的整数 $n,k$，在 $\\mathbb{Z}[q,q^{-1}]$ 中是否有恒等式\n$$\nG_{n,k}(q)=nq^{1-k}A_{n-1}(q)\n$$\n成立？",
+          "title": "Davis 关于互素情形下宽度下降差公式的猜想 9",
+          "value": "该猜想用平移后的欧拉分布刻画两个下降数之差的完整分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Davis"
+        ],
+        "locator": "§2, Conjecture 9 and the definition immediately preceding it, printed p. 6 (PDF p. 6).",
+        "path": "README.md",
+        "prior_credit": "Robert Davis posed Conjecture 9 and reported computational checks through n = 9. The cited TrureTuring declaration proves the identity for every coprime pair in the stated range.",
+        "revision": "6afd447db521e4936b87555f0310233d48c6f254",
+        "sha256": "4bdad50ddc0903042c819b2fa1be7165a95c27613cf08787b1dd0e0ead1670a5"
+      },
+      "state": "preparing",
+      "target_digest": "a5aa331b2b4633e71e54c12cf8d416c17eb0095926f83bb94fb470e92edf1d2f"
+    }
+  }
 }
